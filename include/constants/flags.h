@@ -701,14 +701,14 @@
 #define FLAG_SHAYMIN_GONE  0x286 // Fettuccine: wild Shaymin (Route 117) was knocked out or caught; it never appears again
 #define FLAG_JIRACHI_GONE  0x287 // Fettuccine: Jirachi (Meatball Falls) was knocked out; it never comes back
 #define FLAG_MARSHADOW_GONE 0x288 // Fettuccine: Marshadow (Gouda Grotto) was knocked out; it never comes back
-#define FLAG_UNUSED_0x289  0x289 // Unused Flag
-#define FLAG_UNUSED_0x28A  0x28A // Unused Flag
-#define FLAG_UNUSED_0x28B  0x28B // Unused Flag
-#define FLAG_UNUSED_0x28C  0x28C // Unused Flag
-#define FLAG_UNUSED_0x28D  0x28D // Unused Flag
-#define FLAG_UNUSED_0x28E  0x28E // Unused Flag
-#define FLAG_UNUSED_0x28F  0x28F // Unused Flag
-#define FLAG_UNUSED_0x290  0x290 // Unused Flag
+#define FLAG_FLY_MT_PYRE 0x289 // Fettuccine: been inside, so it can be flown to (Mt. Penne)
+#define FLAG_FLY_MT_CHIMNEY 0x28A // Fettuccine: been inside, so it can be flown to (Mt. Calzone, by the cable car)
+#define FLAG_FLY_GRANITE_CAVE 0x28B // Fettuccine: been inside, so it can be flown to (Gouda Grotto)
+#define FLAG_FLY_METEOR_FALLS 0x28C // Fettuccine: been inside, so it can be flown to (Meatball Falls, Rotiniboro side)
+#define FLAG_FLY_SAFARI_ZONE 0x28D // Fettuccine: been inside, so it can be flown to (Safari Zone)
+#define FLAG_FLY_NEW_MAUVILLE 0x28E // Fettuccine: been inside, so it can be flown to (New Macaroville)
+#define FLAG_FLY_SHOAL_CAVE 0x28F // Fettuccine: been inside, so it can be flown to (Shoal Cave)
+#define FLAG_FLY_SKY_PILLAR 0x290 // Fettuccine: been inside, so it can be flown to (Sky Breadstick)
 #define FLAG_UNUSED_0x291  0x291 // Unused Flag
 #define FLAG_UNUSED_0x292  0x292 // Unused Flag
 #define FLAG_UNUSED_0x293  0x293 // Unused Flag

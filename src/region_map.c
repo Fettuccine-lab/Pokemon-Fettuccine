@@ -90,6 +90,7 @@ static u8 ProcessRegionMapInput_Zoomed(void);
 static u8 MoveRegionMapCursor_Zoomed(void);
 static void CalcZoomScrollParams(s16 scrollX, s16 scrollY, s16 c, s16 d, u16 e, u16 f, u8 rotation);
 static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y);
+static mapsec_u16_t GetLandmarkMapSecIdAt(u16 x, u16 y);
 static void RegionMap_SetBG2XAndBG2Y(s16 x, s16 y);
 static void InitMapBasedOnPlayerLocation(void);
 static void RegionMap_InitializeStateBasedOnSSTidalLocation(void);
@@ -777,6 +778,8 @@ bool8 LoadRegionMapGfx(void)
         sRegionMap->playerIconSpritePosX = sRegionMap->cursorPosX;
         sRegionMap->playerIconSpritePosY = sRegionMap->cursorPosY;
         sRegionMap->mapSecId = CorrectSpecialMapSecId_Internal(sRegionMap->mapSecId);
+        if (GetLandmarkMapSecIdAt(sRegionMap->cursorPosX - MAPCURSOR_X_MIN, sRegionMap->cursorPosY - MAPCURSOR_Y_MIN) != MAPSEC_NONE)
+            sRegionMap->mapSecId = GetLandmarkMapSecIdAt(sRegionMap->cursorPosX - MAPCURSOR_X_MIN, sRegionMap->cursorPosY - MAPCURSOR_Y_MIN);
         sRegionMap->mapSecType = GetMapsecType(sRegionMap->mapSecId);
         GetMapName(sRegionMap->mapSecName, sRegionMap->mapSecId, MAP_NAME_LENGTH);
         break;
@@ -1185,14 +1188,85 @@ enum RegionMapType GetRegionMapType(u32 mapSecId)
     }
 }
 
+// Fettuccine: landmarks the player can fly to, each unlocked by going inside once.
+// x and y are where the player lands (outside the entrance). The icon goes on the
+// landmark's own square in region_map_sections.json.
+struct LandmarkFlyLocation
+{
+    mapsec_u16_t mapSecId;
+    u16 flag;
+    u16 mapId;
+    u8 x;
+    u8 y;
+};
+
+static const struct LandmarkFlyLocation sLandmarkFlyLocations[] =
+{
+    {MAPSEC_MT_PYRE, FLAG_FLY_MT_PYRE, MAP_ROUTE122, 22, 30}, // Mt. Penne
+    {MAPSEC_MT_CHIMNEY, FLAG_FLY_MT_CHIMNEY, MAP_MT_CHIMNEY, 17, 37}, // Mt. Calzone, by the cable car
+    {MAPSEC_GRANITE_CAVE, FLAG_FLY_GRANITE_CAVE, MAP_ROUTE106, 48, 17}, // Gouda Grotto
+    {MAPSEC_METEOR_FALLS, FLAG_FLY_METEOR_FALLS, MAP_ROUTE115, 27, 38}, // Meatball Falls, Rotiniboro side
+    {MAPSEC_SAFARI_ZONE, FLAG_FLY_SAFARI_ZONE, MAP_ROUTE121, 37, 6}, // Safari Zone
+    {MAPSEC_NEW_MAUVILLE, FLAG_FLY_NEW_MAUVILLE, MAP_ROUTE110, 35, 25}, // New Macaroville
+    {MAPSEC_SHOAL_CAVE, FLAG_FLY_SHOAL_CAVE, MAP_ROUTE125, 22, 20}, // Shoal Cave
+    {MAPSEC_SKY_PILLAR, FLAG_FLY_SKY_PILLAR, MAP_ROUTE131, 36, 7}, // Sky Breadstick
+};
+
+static const struct LandmarkFlyLocation *GetUnlockedLandmark(mapsec_u16_t mapSecId)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sLandmarkFlyLocations); i++)
+    {
+        if (sLandmarkFlyLocations[i].mapSecId == mapSecId && FlagGet(sLandmarkFlyLocations[i].flag))
+            return &sLandmarkFlyLocations[i];
+    }
+    return NULL;
+}
+
+// On the Fly map, an unlocked landmark takes over its square from the route it's on
+static mapsec_u16_t GetLandmarkMapSecIdAt(u16 x, u16 y)
+{
+    u32 i;
+
+    if (sFlyMap == NULL || GetCurrentRegion() != REGION_HOENN)
+        return MAPSEC_NONE;
+
+    for (i = 0; i < ARRAY_COUNT(sLandmarkFlyLocations); i++)
+    {
+        mapsec_u16_t mapSecId = sLandmarkFlyLocations[i].mapSecId;
+        if (gRegionMapEntries[mapSecId].x == x && gRegionMapEntries[mapSecId].y == y && FlagGet(sLandmarkFlyLocations[i].flag))
+            return mapSecId;
+    }
+    return MAPSEC_NONE;
+}
+
+// Called on every map load: being inside a landmark unlocks flying to it
+void TryUnlockLandmarkFlyLocation(void)
+{
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sLandmarkFlyLocations); i++)
+    {
+        if (sLandmarkFlyLocations[i].mapSecId == gMapHeader.regionMapSectionId)
+            FlagSet(sLandmarkFlyLocations[i].flag);
+    }
+}
+
 static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
 {
+    mapsec_u16_t landmark;
+
     if (y < MAPCURSOR_Y_MIN || y > MAPCURSOR_Y_MAX || x < MAPCURSOR_X_MIN || x > MAPCURSOR_X_MAX)
     {
         return MAPSEC_NONE;
     }
     y -= MAPCURSOR_Y_MIN;
     x -= MAPCURSOR_X_MIN;
+
+    landmark = GetLandmarkMapSecIdAt(x, y);
+    if (landmark != MAPSEC_NONE)
+        return landmark;
 
     switch (GetCurrentRegion())
     {
@@ -1505,6 +1579,8 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
     case MAPSEC_ROUTE_10_POKECENTER:
         return FlagGet(FLAG_WORLD_MAP_ROUTE10_POKEMON_CENTER_1F) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     default:
+        if (sFlyMap != NULL && GetUnlockedLandmark(mapSecId) != NULL)
+            return MAPSECTYPE_CITY_CANFLY;
         return MAPSECTYPE_ROUTE;
     }
 }
@@ -2375,6 +2451,26 @@ static void CreateFlyDestIcons(void)
             gSprites[spriteId].sIconMapSec = sFlyLocations[i].mapsec;
         }
     }
+
+    // Fettuccine: landmarks stay off the map until they're unlocked
+    if (regionMapType != REGION_MAP_HOENN)
+        return;
+    for (i = 0; i < ARRAY_COUNT(sLandmarkFlyLocations); i++)
+    {
+        if (!FlagGet(sLandmarkFlyLocations[i].flag))
+            continue;
+
+        x = (gRegionMapEntries[sLandmarkFlyLocations[i].mapSecId].x + MAPCURSOR_X_MIN) * 8 + 4;
+        y = (gRegionMapEntries[sLandmarkFlyLocations[i].mapSecId].y + MAPCURSOR_Y_MIN) * 8 + 4;
+        spriteId = CreateSpriteUnchecked(&sFlyDestIconSpriteTemplate, x, y, 10);
+        if (spriteId != MAX_SPRITES)
+        {
+            gSprites[spriteId].oam.shape = SPRITE_SHAPE(8x8);
+            gSprites[spriteId].callback = SpriteCB_FlyDestIcon;
+            StartSpriteAnim(&gSprites[spriteId], SPRITE_SHAPE(8x8));
+            gSprites[spriteId].sIconMapSec = sLandmarkFlyLocations[i].mapSecId;
+        }
+    }
 }
 
 // Draw a red outline box on the mapsec if its corresponding flag has been set
@@ -2534,8 +2630,16 @@ u32 FilterFlyDestination(struct RegionMap* regionMap)
 
 void SetFlyDestination(struct RegionMap* regionMap)
 {
-    u32 flyDestination = FilterFlyDestination(regionMap);
+    u32 flyDestination;
+    const struct LandmarkFlyLocation *landmark = GetUnlockedLandmark(regionMap->mapSecId);
 
+    if (landmark != NULL)
+    {
+        SetWarpDestination(landmark->mapId >> 8, landmark->mapId & 0xFF, WARP_ID_NONE, landmark->x, landmark->y);
+        return;
+    }
+
+    flyDestination = FilterFlyDestination(regionMap);
     if (flyDestination != WARP_ID_NONE)
         SetWarpDestinationToHealLocation(flyDestination);
     else
