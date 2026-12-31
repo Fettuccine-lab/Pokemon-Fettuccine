@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle_pyramid.h"
 #include "bg.h"
+#include "event_data.h"
 #include "fieldmap.h"
 #include "fldeff.h"
 #include "fldeff_misc.h"
@@ -12,6 +13,7 @@
 #include "pokenav.h"
 #include "script.h"
 #include "secret_base.h"
+#include "tilesets.h"
 #include "trainer_hill.h"
 #include "tv.h"
 #include "constants/rgb.h"
@@ -977,6 +979,57 @@ static void UNUSED ApplyGlobalTintToPaletteSlot(u8 slot, u8 count)
 
 }
 
+// Fettuccine: while Kyogre is loose (its downpour floods the world with Alfredo sauce),
+// the sea is white. Only the colors used by sea tiles change; ponds stay blue. Ends when
+// Rayquaza clears the weather (FLAG_SYS_WEATHER_CTRL).
+static const struct
+{
+    const struct Tileset *tileset;
+    u16 paletteIndex;
+    u16 color;
+} sAlfredoSeaColors[] =
+{
+    {&gTileset_General, BG_PLTT_ID(4) + 6, RGB(26, 26, 25)},
+    {&gTileset_General, BG_PLTT_ID(4) + 7, RGB(28, 28, 27)},
+    {&gTileset_General, BG_PLTT_ID(4) + 8, RGB(26, 26, 25)},
+    {&gTileset_General, BG_PLTT_ID(4) + 9, RGB(24, 24, 23)},
+    {&gTileset_General, BG_PLTT_ID(4) + 10, RGB(22, 22, 21)},
+    {&gTileset_General, BG_PLTT_ID(4) + 11, RGB(31, 31, 31)},
+    {&gTileset_General, BG_PLTT_ID(4) + 12, RGB(30, 30, 30)},
+    {&gTileset_General, BG_PLTT_ID(4) + 13, RGB(29, 29, 28)},
+    {&gTileset_General, BG_PLTT_ID(4) + 14, RGB(28, 28, 27)},
+    {&gTileset_Sootopolis, BG_PLTT_ID(0) + 12, RGB(31, 31, 31)},
+    {&gTileset_Sootopolis, BG_PLTT_ID(0) + 13, RGB(28, 28, 27)},
+    {&gTileset_Sootopolis, BG_PLTT_ID(0) + 14, RGB(25, 25, 24)},
+    {&gTileset_Sootopolis, BG_PLTT_ID(8) + 8, RGB(31, 31, 31)},
+    {&gTileset_Sootopolis, BG_PLTT_ID(8) + 9, RGB(30, 30, 30)},
+    {&gTileset_Sootopolis, BG_PLTT_ID(8) + 10, RGB(29, 29, 28)},
+    {&gTileset_Sootopolis, BG_PLTT_ID(8) + 11, RGB(28, 28, 27)},
+    {&gTileset_Sootopolis, BG_PLTT_ID(8) + 12, RGB(26, 26, 25)},
+    {&gTileset_Sootopolis, BG_PLTT_ID(8) + 13, RGB(24, 24, 23)},
+    {&gTileset_Sootopolis, BG_PLTT_ID(8) + 14, RGB(22, 22, 21)},
+    {&gTileset_Sootopolis, BG_PLTT_ID(9) + 4, RGB(25, 25, 24)},
+    {&gTileset_Sootopolis, BG_PLTT_ID(9) + 5, RGB(22, 22, 21)},
+    {&gTileset_Sootopolis, BG_PLTT_ID(9) + 6, RGB(20, 20, 19)},
+};
+
+static void ApplyAlfredoSea(const struct Tileset *tileset, bool32 skipFaded)
+{
+    u32 i;
+
+    if (!FlagGet(FLAG_SYS_WEATHER_CTRL) || !IsMapTypeOutdoors(gMapHeader.mapType))
+        return;
+
+    for (i = 0; i < ARRAY_COUNT(sAlfredoSeaColors); i++)
+    {
+        if (sAlfredoSeaColors[i].tileset != tileset)
+            continue;
+        gPlttBufferUnfaded[sAlfredoSeaColors[i].paletteIndex] = sAlfredoSeaColors[i].color;
+        if (!skipFaded)
+            gPlttBufferFaded[sAlfredoSeaColors[i].paletteIndex] = sAlfredoSeaColors[i].color;
+    }
+}
+
 static void LoadTilesetPalette(struct Tileset const *tileset, u16 destOffset, u16 size, bool8 skipFaded, u32 numPalsInPrimary)
 {
     if (tileset)
@@ -1004,6 +1057,7 @@ static void LoadTilesetPalette(struct Tileset const *tileset, u16 destOffset, u1
             LoadPalette((const u16 *)tileset->palettes, destOffset, size);
             ApplyGlobalTintToPaletteEntries(destOffset, size >> 1);
         }
+        ApplyAlfredoSea(tileset, skipFaded);
     }
 }
 
