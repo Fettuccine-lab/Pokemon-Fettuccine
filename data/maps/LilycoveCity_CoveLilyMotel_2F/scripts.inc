@@ -134,17 +134,20 @@ LilycoveCity_CoveLilyMotel_2F_Text_JoeIntroDexRandomizer:
 @ Hints at the secret player names: "Joe" (B at the starter bag gives the shiny Charcadet)
 @ and "My Guy" (Pocket Knight Adventures on the bedroom Genesis)
 LilycoveCity_CoveLilyMotel_2F_Text_JoeSecretNames:
-	.string "Psst. One more thing. I hid some\n"
-	.string "secrets behind certain names.\p"
-	.string "If you ever start a new adventure, try\n"
-	.string "borrowing my first name.\p"
-	.string "Then, when PROF. ALAN offers you his\n"
-	.string "BAG, just B yourself.\p"
-	.string "Or call yourself “My Guy” and spell it\n"
-	.string "exactly that way.\p"
-	.string "Then go play the SEGA GENESIS in your\n"
-	.string "bedroom.\p"
-	.string "You didn't hear it from me!$"
+	.string "One more thing before you run off and\n"
+	.string "potentially never come back here…\p"
+	.string "Which you really should. Like, for\n"
+	.string "real. Some crazy stuff might happen.\p"
+	.string "Anyways, have you ever played POCKET\n"
+	.string "KNIGHT ADVENTURES before, “My Guy”?\p"
+	.string "It's a really great time, “My Guy”!\p"
+	.string "“My Guy”, it's one of my favorite\n"
+	.string "games!\p"
+	.string "Also, if you have a cool name like\n"
+	.string "mine and PROF. ALAN offers you his\l"
+	.string "BAG, I recommend just B-ing yourself.\p"
+	.string "But you didn't hear any of this\n"
+	.string "from me!$"
 
 LilycoveCity_CoveLilyMotel_2F_Text_ShowMeCompletedDex:
 	.string "Hey! I'm JOE FETTUCCINE, the\n"
