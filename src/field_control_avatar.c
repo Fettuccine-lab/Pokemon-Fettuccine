@@ -664,9 +664,9 @@ static const u8 *GetInteractedWaterScript(struct MapPosition *unused1, u8 metati
 // Fettuccine: walking into the water starts surfing with no prompt (badge and HM needed)
 static bool32 TryWalkIntoWater(struct MapPosition *position, u8 metatileBehavior)
 {
-    if (!IsFieldMoveUnlocked(FIELD_MOVE_SURF)
+    if (!IsPlayerFacingSurfableFishableWater()
+     || !IsFieldMoveUnlocked(FIELD_MOVE_SURF)
      || !PartyHasMonWithSurf() // also FALSE while already surfing
-     || !IsPlayerFacingSurfableFishableWater()
      || MetatileBehavior_IsFastWater(metatileBehavior)
      || !CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_SURF)
      || GetObjectEventIdByXY(position->x, position->y) != OBJECT_EVENTS_COUNT) // someone's in the way
