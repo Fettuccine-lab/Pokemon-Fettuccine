@@ -23,6 +23,7 @@ LilycoveCity_CoveLilyMotel_2F_EventScript_GameDesignerDex::
 	call_if_set FLAG_TEMP_2, LilycoveCity_CoveLilyMotel_2F_EventScript_ShowDiploma
 	specialvar VAR_RESULT, HasAllHoennMons
 	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_CoveLilyMotel_2F_EventScript_AllHoennMonsFanfare
+	msgbox LilycoveCity_CoveLilyMotel_2F_Text_JoeSecretNames, MSGBOX_DEFAULT
 	release
 	end
 
@@ -129,6 +130,21 @@ LilycoveCity_CoveLilyMotel_2F_Text_JoeIntroDexRandomizer:
 	.string "It's tough to fill, but don't give up.\p"
 	.string "Catch any 200 different POKéMON, then\n"
 	.string "come show me. I'll make it official.$"
+
+@ Hints at the secret player names: "Joe" (B at the starter bag gives the shiny Charcadet)
+@ and "My Guy" (Pocket Knight Adventures on the bedroom Genesis)
+LilycoveCity_CoveLilyMotel_2F_Text_JoeSecretNames:
+	.string "Psst. One more thing. I hid some\n"
+	.string "secrets behind certain names.\p"
+	.string "If you ever start a new adventure, try\n"
+	.string "borrowing my first name.\p"
+	.string "Then, when PROF. ALAN offers you his\n"
+	.string "BAG, just B yourself.\p"
+	.string "Or call yourself “My Guy” and spell it\n"
+	.string "exactly that way.\p"
+	.string "Then go play the SEGA GENESIS in your\n"
+	.string "bedroom.\p"
+	.string "You didn't hear it from me!$"
 
 LilycoveCity_CoveLilyMotel_2F_Text_ShowMeCompletedDex:
 	.string "Hey! I'm JOE FETTUCCINE, the\n"
