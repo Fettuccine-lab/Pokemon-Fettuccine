@@ -2,15 +2,11 @@ LilycoveCity_CoveLilyMotel_2F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LilycoveCity_CoveLilyMotel_2F_OnTransition
 	.byte 0
 
-@ Fettuccine: Joe Fettuccine and his team are here whenever the game has been cleared,
-@ even if it was set from the debug menu instead of the Hall of Fame.
+@ Fettuccine: Joe Fettuccine and his team are here from the start. Saves made before
+@ that change still have the hide flag set, so it's cleared on the way in.
 LilycoveCity_CoveLilyMotel_2F_OnTransition:
-	call_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_CoveLilyMotel_2F_EventScript_ShowGameDesigners
-	end
-
-LilycoveCity_CoveLilyMotel_2F_EventScript_ShowGameDesigners::
 	clearflag FLAG_HIDE_LILYCOVE_MOTEL_GAME_DESIGNERS
-	return
+	end
 
 LilycoveCity_CoveLilyMotel_2F_EventScript_GameDesigner::
 	lock
@@ -31,8 +27,20 @@ LilycoveCity_CoveLilyMotel_2F_EventScript_GameDesignerDex::
 	end
 
 LilycoveCity_CoveLilyMotel_2F_EventScript_ShowMeCompletedDex::
+	goto_if_unset FLAG_SYS_GAME_CLEAR, LilycoveCity_CoveLilyMotel_2F_EventScript_JoeIntro
 	goto_if_set FLAG_RANDOMIZER_ON, LilycoveCity_CoveLilyMotel_2F_EventScript_ShowMeCompletedDexRandomizer
 	msgbox LilycoveCity_CoveLilyMotel_2F_Text_ShowMeCompletedDex, MSGBOX_DEFAULT
+	return
+
+@ Before the Hall of Fame he introduces himself. The OLD SEA MAP and battle come after it.
+LilycoveCity_CoveLilyMotel_2F_EventScript_JoeIntro::
+	msgbox LilycoveCity_CoveLilyMotel_2F_Text_JoeIntro, MSGBOX_DEFAULT
+	goto_if_set FLAG_RANDOMIZER_ON, LilycoveCity_CoveLilyMotel_2F_EventScript_JoeIntroDexRandomizer
+	msgbox LilycoveCity_CoveLilyMotel_2F_Text_JoeIntroDex, MSGBOX_DEFAULT
+	return
+
+LilycoveCity_CoveLilyMotel_2F_EventScript_JoeIntroDexRandomizer::
+	msgbox LilycoveCity_CoveLilyMotel_2F_Text_JoeIntroDexRandomizer, MSGBOX_DEFAULT
 	return
 
 LilycoveCity_CoveLilyMotel_2F_EventScript_ShowMeCompletedDexRandomizer::
@@ -96,6 +104,31 @@ LilycoveCity_CoveLilyMotel_2F_EventScript_MetScott::
 	msgbox LilycoveCity_CoveLilyMotel_2F_Text_ContestsDoTakeStrategy, MSGBOX_DEFAULT
 	release
 	end
+
+LilycoveCity_CoveLilyMotel_2F_Text_JoeIntro:
+	.string "Hey! I'm JOE FETTUCCINE, the\n"
+	.string "GAME DESIGNER.\p"
+	.string "I created all of this! The towns, the\n"
+	.string "sauce, the guy who hates pasta…\p"
+	.string "My cousin told me to stop spending\n"
+	.string "money on POKéMON games.\p"
+	.string "So I made my own!\p"
+	.string "Oh, and if you meet a guy named\n"
+	.string "WILDCARD in a castle, that's not me.\p"
+	.string "We just look alike. And dress alike.\n"
+	.string "Total coincidence.$"
+
+LilycoveCity_CoveLilyMotel_2F_Text_JoeIntroDex:
+	.string "Anyway, you're working on a POKéDEX?\n"
+	.string "It's tough to fill, but don't give up.\p"
+	.string "Fill every PASTALIA entry, then come\n"
+	.string "show me. I'll make it official.$"
+
+LilycoveCity_CoveLilyMotel_2F_Text_JoeIntroDexRandomizer:
+	.string "Anyway, you're working on a POKéDEX?\n"
+	.string "It's tough to fill, but don't give up.\p"
+	.string "Catch any 200 different POKéMON, then\n"
+	.string "come show me. I'll make it official.$"
 
 LilycoveCity_CoveLilyMotel_2F_Text_ShowMeCompletedDex:
 	.string "Hey! I'm JOE FETTUCCINE, the\n"
@@ -246,7 +279,8 @@ LilycoveCity_CoveLilyMotel_2F_EventScript_GiveOldSeaMapBagFull::
 
 LilycoveCity_CoveLilyMotel_2F_Text_OldSeaMapOffer:
 	.string "Oh! You're the new CHAMPION!\p"
-	.string "I'm JOE FETTUCCINE, the GAME DESIGNER.\p"
+	.string "It's me, JOE FETTUCCINE, the\n"
+	.string "GAME DESIGNER!\p"
 	.string "Want to know a secret? I hid an island\n"
 	.string "in this region that nobody has ever\l"
 	.string "found.\p"

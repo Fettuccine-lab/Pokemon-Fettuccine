@@ -85,7 +85,10 @@ LilycoveCity_CoveLilyMotel_1F_Text_NoGuestsWithTeamAqua:
 	.string "Oh, sorry, sorry!\n"
 	.string "I was too involved in watching TV!\p"
 	.string "Since that TEAM ALFREDO came to town,\n"
-	.string "the tourists have been staying away.$"
+	.string "the tourists have been staying away.\p"
+	.string "All I've got is one big group upstairs.\n"
+	.string "They booked in under FETTUCCINE.\p"
+	.string "I guess they must really like pasta.$"
 
 LilycoveCity_CoveLilyMotel_1F_Text_CantSeeTheTV:
 	.string "Hey, down in front!\n"
@@ -104,10 +107,10 @@ LilycoveCity_CoveLilyMotel_1F_Text_HeardAquaHideoutBusted:
 	.string "I was too involved in watching TV!\p"
 	.string "I heard that someone busted\n"
 	.string "the TEAM ALFREDO HIDEOUT.\p"
-	.string "Thanks to that, we just booked\n"
-	.string "a reservation from a big group.\p"
-	.string "The name on it was… Uh…\n"
-	.string "FETTUCCINE something…$"
+	.string "Thanks to that, the tourists should\n"
+	.string "start coming back.\p"
+	.string "That FETTUCCINE group upstairs never\n"
+	.string "left, though. Not even once.$"
 
 LilycoveCity_CoveLilyMotel_1F_Text_HouseSittingMonCaughtBurglar:
 	.string "Amazing! A house-sitting POKéMON\n"
@@ -120,10 +123,9 @@ LilycoveCity_CoveLilyMotel_1F_Text_HouseSittingMonCaughtBurglar:
 LilycoveCity_CoveLilyMotel_1F_Text_BetterGetWorkingOnGuestsDinner:
 	.string "Oh, sorry, sorry!\n"
 	.string "I was too involved in watching TV.\p"
-	.string "Oh, yes. A big group of guests arrived\n"
-	.string "a little while ago.\p"
-	.string "They booked in under FETTUCCINE.\n"
-	.string "I guess they must really like pasta.\p"
+	.string "Oh, yes. That big FETTUCCINE group is\n"
+	.string "still upstairs.\p"
+	.string "All they ever order is pasta.\p"
 	.string "Uh-oh, I'd better get working on\n"
 	.string "their dinner!$"
 
