@@ -853,6 +853,8 @@ Testers download from **https://github.com/Fettuccine-lab/Pokemon-Fettuccine/rel
 | 13 | Solar Blade is a one-turn move (95 power) |
 | 14 | Run toggle (tap B), Pokémon Center chefs with a stove and fridge, Red's sprite for Joe Fettuccine and WILDCARD (the chefs were invisible in this build and in 15; fixed after Playtest 15) |
 | 15 | Joe Fettuccine's post-game battle and rematches, Battle Bond Greninja from Wildcard's Castle room 4 (catch-up for old saves), one-chance Zeraora before the Elite Four, secret "Joe" Charcadet starter with followers and Joe Fettuccine's mirror team, Omnirouge removed |
+| 16 | Chefs visible again, Battle Bond Greninja moved to castle room 5, Celebi, Shaymin, Jirachi and Marshadow before the Elite Four |
+| 17 | White Orb, walk-in Surf, full-screen Flash, Fly to landmarks, sauce-themed grunt teams, white sea during the downpour, swapped Ceruledge/Armarouge shinies, Joe Fettuccine at the motel from the first visit |
 
 **Dropped (Nov 2026): Omnirouge.** The Armarouge + Ceruledge fusion and its Omni Armor key item were removed from the game; Joe decided not to make it.
 

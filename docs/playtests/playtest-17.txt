@@ -1,0 +1,117 @@
+POKEMON FETTUCCINE VERSION - PLAYTEST 17
+========================================
+
+Thanks for testing! This build makes Surf, Flash and Fly easier to
+use, gives the sauce teams new Pokemon, turns the sea white during
+Kyogre's downpour, and opens up the game designer's motel room early.
+
+
+HOW TO PLAY
+-----------
+1. You need a clean US Pokemon Emerald ROM (not included).
+   It should match:
+     CRC32: 1F1C08FB
+     SHA-1: f3ae088181bf583e55daf962a92bb46f4f1d07b7
+2. Apply fettuccine-playtest-17.bps to it. Either of these works:
+     - Rom Patcher JS (in your browser): https://www.marcrobledo.com/RomPatcher.js/
+     - Floating IPS (Flips)
+3. Play the patched ROM in mGBA or any GBA emulator.
+
+Your Playtest 16 save should keep working: give the new ROM the same
+file name as before (so the save file matches) or copy the .sav across.
+Use an in-game save, not a save state from an older playtest.
+
+
+NEW SINCE PLAYTEST 16
+---------------------
+Getting around
+- SURF: with the badge and the HM, just walk into the water. No
+  question to answer first.
+- FLASH now lights up the whole screen instead of a circle.
+- FLY can take you to eight landmarks: Mt. Penne, Mt. Calzone,
+  Gouda Grotto, Meatball Falls, the Safari Zone, New Macaroville,
+  Shoal Cave and Sky Breadstick. Go inside once to unlock each one
+  (older saves need one more visit).
+
+Story
+- The Blue Orb is now the WHITE ORB.
+- The sea turns white while Kyogre's downpour lasts, then goes back
+  to blue once it's over.
+- Team Alfredo and Team Marinara grunts have new Pokemon that fit
+  their sauces.
+- JOE FETTUCCINE, the game designer, is upstairs at the motel in
+  Linguicove from your first visit. Listen closely to what he says.
+  His battle still comes after the Hall of Fame.
+
+Pokemon
+- Shiny Ceruledge and shiny Armarouge have swapped colors.
+- JOE Q's Gyarados is shiny.
+- MARSHADOW moved to a new spot in Gouda Grotto B2F.
+
+Fixed
+- Text ran off the box in some of BRIAN's PokeNav calls.
+
+
+PLEASE TRY
+----------
+- Surf from lots of shores, on foot and on the Bike. Do you ever
+  start surfing when you didn't mean to, or get stuck?
+- Use Flash in a dark cave, then change floors.
+- Visit the landmarks, then Fly to them. Do the icons look right on
+  the map, and do you land somewhere you can walk away from?
+- Play through the Kyogre crisis. Is all the sea white, especially
+  in Sugopolis? Does anything else turn white that shouldn't? Is it
+  blue again afterwards?
+- Fight some grunts. Do their teams feel fair?
+- Talk to everyone at the Linguicove motel, before and after the
+  Hall of Fame.
+- Find Marshadow. Tell us if you could reach it, and whether you
+  needed the Bike.
+
+
+DEBUG MENU
+----------
+This build has the developer's debug menus turned on, so you can
+skip ahead or set up a test:
+  - Overworld: hold R and press START (mGBA keyboard: hold S, Enter)
+  - In battle: press SELECT on the battle menu (mGBA: Backspace)
+  - Sprite viewer: SELECT on a summary screen (mGBA: Backspace)
+  - Give X > Joe F. team Lv45 puts the game designer's whole
+    team (at Lv 45) in your PC.
+Use a separate save or a save state first, and say in your report
+if that save used the debug menu.
+
+
+AFTER-BATTLE GLITCHES
+---------------------
+If anything odd happens right after a battle (the player moving on
+their own, buttons not working, a freeze, strange graphics), make a
+SAVE STATE right away (mGBA: File > Save State) and send it in.
+
+
+KNOWN PLACEHOLDERS
+------------------
+- Brian, Prof. Alan, Sam, Mike, Joe Q, JASON and BLOBBY still use
+  old Emerald sprites. Prof. Alan's battle sprite is a Gentleman.
+- The game designer's powered-up Pokemon (and the secret starter)
+  use the normal sprites and shiny colors for now.
+- The title screen still says EMERALD VERSION.
+- Retro Salvage Games shops still have blue roofs and MART signs.
+- A few map graphics still say HOENN.
+- The Mart roof in Sugopolis also turns white during the downpour.
+- Sam's shiny Metagross isn't cheddar-yellow yet.
+
+
+PLEASE REPORT
+-------------
+- Crashes or freezes, especially right after catching a Pokemon
+- A Pokemon following you that gets stuck, walks through walls, or
+  breaks a cutscene
+- A mythical Pokemon that comes back after you knocked it out
+- Text that runs off the box
+- Anything that blocks progress
+- Say whether your save is a RANDOMIZER game, and whether it's new or
+  from an older playtest
+
+If you can, say where you were and what you were doing, and send a
+screenshot or your save file.
