@@ -1062,9 +1062,14 @@ void AnimateFlash(u8 newFlashLevel)
 {
     u8 curFlashLevel = GetFlashLevel();
     bool8 fullBrightness = FALSE;
+    u8 delta = 1;
     if (newFlashLevel == 0)
+    {
         fullBrightness = TRUE;
-    StartUpdateFlashLevelEffect(DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, sFlashLevelToRadius[curFlashLevel], sFlashLevelToRadius[newFlashLevel], fullBrightness, 1);
+        if (gMapHeader.cave)
+            delta = 4; // Fettuccine: Flash opens to the whole screen, so grow faster (Brawly's gym keeps its speed)
+    }
+    StartUpdateFlashLevelEffect(DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, sFlashLevelToRadius[curFlashLevel], sFlashLevelToRadius[newFlashLevel], fullBrightness, delta);
     StartWaitForFlashUpdate();
     LockPlayerFieldControls();
 }
@@ -1164,7 +1169,7 @@ static void LoadOrbEffectPalette(bool8 blueOrb)
     if (!blueOrb)
         color[0] = RGB_RED;
     else
-        color[0] = RGB_BLUE;
+        color[0] = RGB_WHITE; // Fettuccine: it's the White Orb
 
     for (i = 0; i < 16; i++)
         LoadPalette(color, BG_PLTT_ID(15) + i, PLTT_SIZEOF(1));
