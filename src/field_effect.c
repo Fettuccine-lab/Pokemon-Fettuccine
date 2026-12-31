@@ -3387,6 +3387,12 @@ static void SurfFieldEffect_FieldMovePose(struct Task *task)
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     if (!ObjectEventIsMovementOverridden(objectEvent) || ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
+        // Fettuccine: walking into the water hops straight onto the surf blob
+        if (task->tMonId == SURF_WALK_IN)
+        {
+            task->tState += 2; // skip SurfFieldEffect_ShowMon
+            return;
+        }
         SetPlayerAvatarFieldMove();
         ObjectEventSetHeldMovement(objectEvent, MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
         task->tState++;

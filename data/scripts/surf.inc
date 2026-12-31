@@ -1,14 +1,11 @@
 EventScript_UseSurf::
 	checkfieldmove FIELD_MOVE_SURF
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_EndUseSurf
-	bufferpartymonnick STR_VAR_1, VAR_RESULT
-	setfieldeffectargument 0, VAR_RESULT
+	@ Fettuccine: no "Use SURF?" question and no Pokemon banner. Runs when the player
+	@ walks into the water (TryWalkIntoWater) or presses A facing it.
 	lockall
-	msgbox gText_WantToUseSurf, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, EventScript_ReleaseUseSurf
-	closemessage
+	setfieldeffectargument 0, SURF_WALK_IN
 	dofieldeffect FLDEFF_USE_SURF
-EventScript_ReleaseUseSurf::
 	releaseall
 EventScript_EndUseSurf::
 	end

@@ -11,6 +11,7 @@
 #define FLDEFF_ASH                       7
 #define FLDEFF_SURF_BLOB                 8
 #define FLDEFF_USE_SURF                  9
+#define SURF_WALK_IN                     0xFF // Fettuccine: FLDEFF_USE_SURF argument 0; skips the field move pose and Pokemon banner
 #define FLDEFF_DUST                      10
 #define FLDEFF_USE_SECRET_POWER_CAVE     11
 #define FLDEFF_JUMP_TALL_GRASS           12

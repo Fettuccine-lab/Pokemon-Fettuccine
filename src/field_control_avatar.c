@@ -83,6 +83,7 @@ static bool32 TrySetUpWalkIntoSignpostScript(struct MapPosition *position, u32 m
 static void SetMsgSignPostAndVarFacing(enum Direction playerDirection);
 static void SetUpWalkIntoSignScript(const u8 *script, enum Direction playerDirection);
 static u32 GetFacingSignpostType(u16 metatileBehvaior, enum Direction direction);
+static bool32 TryWalkIntoWater(struct MapPosition *position, u8 metatileBehavior);
 static const u8 *GetSignpostScriptAtMapPosition(struct MapPosition *position);
 
 void FieldClearPlayerInput(struct FieldInput *input)
@@ -214,6 +215,9 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
         return TRUE;
 
     if (input->pressedAButton && TryStartInteractionScript(&position, metatileBehavior, playerDirection) == TRUE)
+        return TRUE;
+
+    if (input->heldDirection && input->dpadDirection == playerDirection && TryWalkIntoWater(&position, metatileBehavior) == TRUE)
         return TRUE;
 
     if (input->heldDirection2 && input->dpadDirection == playerDirection)
@@ -655,6 +659,21 @@ static const u8 *GetInteractedWaterScript(struct MapPosition *unused1, u8 metati
             return EventScript_CannotUseWaterfall;
     }
     return NULL;
+}
+
+// Fettuccine: walking into the water starts surfing with no prompt (badge and HM needed)
+static bool32 TryWalkIntoWater(struct MapPosition *position, u8 metatileBehavior)
+{
+    if (!IsFieldMoveUnlocked(FIELD_MOVE_SURF)
+     || !PartyHasMonWithSurf() // also FALSE while already surfing
+     || !IsPlayerFacingSurfableFishableWater()
+     || MetatileBehavior_IsFastWater(metatileBehavior)
+     || !CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_SURF)
+     || GetObjectEventIdByXY(position->x, position->y) != OBJECT_EVENTS_COUNT) // someone's in the way
+        return FALSE;
+
+    ScriptContext_SetupScript(EventScript_UseSurf);
+    return TRUE;
 }
 
 static bool32 TrySetupDiveDownScript(void)
