@@ -2307,8 +2307,8 @@ MatchCall_Text_MayRayquazaCall:
 	.string "BRIAN: I was just in RAVIOLOG.\p"
 	.string "I saw a giant green POKéMON flying\n"
 	.string "across the sky.\p"
-	.string "It was heading away from all the sauce.\n"
-	.string "Smart POKéMON.\p"
+	.string "It was heading away from all the\n"
+	.string "sauce. Smart POKéMON.\p"
 	.string "… … … … … …\p"
 	.string "… … … … … Click!$"
 
@@ -2318,15 +2318,15 @@ MatchCall_Text_BrendanRayquazaCall:
 	.string "BRIAN: I was just in RAVIOLOG.\p"
 	.string "I saw a giant green POKéMON flying\n"
 	.string "across the sky.\p"
-	.string "It was heading away from all the sauce.\n"
-	.string "Smart POKéMON.\p"
+	.string "It was heading away from all the\n"
+	.string "sauce. Smart POKéMON.\p"
 	.string "… … … … … …\p"
 	.string "… … … … … Click!$"
 
 MatchCall_Text_May1::
-	.string "BRIAN: Hey, {PLAYER}. MR. BRINEY retired\n"
-	.string "as a SAILOR, but I still see him out on\l"
-	.string "the sea with PEEKO.\p"
+	.string "BRIAN: Hey, {PLAYER}. MR. BRINEY\n"
+	.string "retired as a SAILOR, but I still see\l"
+	.string "him out on the sea with PEEKO.\p"
 	.string "I get it. The sea's the only place\n"
 	.string "around here that isn't covered in\l"
 	.string "sauce.$"
@@ -2334,8 +2334,8 @@ MatchCall_Text_May1::
 MatchCall_Text_May2::
 	.string "BRIAN: Hey, {PLAYER}! How does\n"
 	.string "SPAGHETTIPORT not have a GYM?\p"
-	.string "When they build one, I'm applying to be\n"
-	.string "the LEADER.\p"
+	.string "When they build one, I'm applying to\n"
+	.string "be the LEADER.\p"
 	.string "First rule: no spaghetti.$"
 
 MatchCall_Text_May3::
@@ -2348,14 +2348,15 @@ MatchCall_Text_May3::
 	.string "The ROCK SMASH GUY!$"
 
 MatchCall_Text_May4::
-	.string "BRIAN: {PLAYER}? They named ROTIPURF\n"
-	.string "TUNNEL that because it joins\l"
-	.string "ROTINIBORO and CAVATAPURF.\p"
-	.string "Two pastas, one tunnel. I can't escape.$"
+	.string "BRIAN: {PLAYER}? They named\n"
+	.string "ROTIPURF TUNNEL that because it\l"
+	.string "joins ROTINIBORO and CAVATAPURF.\p"
+	.string "Two pastas, one tunnel. I can't\n"
+	.string "escape.$"
 
 MatchCall_Text_May5::
-	.string "BRIAN: I'm on ROUTE 111. I'm resting at\n"
-	.string "an old lady's house north of the\l"
+	.string "BRIAN: I'm on ROUTE 111. I'm resting\n"
+	.string "at an old lady's house north of the\l"
 	.string "desert.\p"
 	.string "She offered me spaghetti with her\n"
 	.string "“secret family sauce.” I said sorry,\l"
@@ -2364,8 +2365,8 @@ MatchCall_Text_May5::
 	.string "should visit her, too.$"
 
 MatchCall_Text_May6::
-	.string "BRIAN: Did you know about the MIRAGE\n"
-	.string "TOWER in the desert?\p"
+	.string "BRIAN: Did you know about the\n"
+	.string "MIRAGE TOWER in the desert?\p"
 	.string "They say, like a mirage, you can only\n"
 	.string "see it sometimes.\p"
 	.string "Maybe there's a wing place in there.$"
@@ -2378,17 +2379,18 @@ MatchCall_Text_May7::
 
 MatchCall_Text_May8::
 	.string "BRIAN: MT. PENNE is a memorial to\n"
-	.string "POKéMON whose lives have ended. That's\l"
-	.string "why there are so many GHOST types.\p"
+	.string "POKéMON whose lives have ended.\l"
+	.string "That's why there are so many GHOST\l"
+	.string "types.\p"
 	.string "They even named the mountain of the\n"
 	.string "dead after PASTA.$"
 
 MatchCall_Text_May9::
-	.string "BRIAN: Around JAGGED PASS, I ran into\n"
-	.string "some nasty characters. TEAM MARINARA,\l"
-	.string "I think.\p"
-	.string "A whole team fighting over SAUCE. Red,\n"
-	.string "white… it's ALL jar sauce!\p"
+	.string "BRIAN: Around JAGGED PASS, I ran\n"
+	.string "into some nasty characters. TEAM\l"
+	.string "MARINARA, I think.\p"
+	.string "A whole team fighting over SAUCE.\n"
+	.string "Red, white… it's ALL jar sauce!\p"
 	.string "What is there to fight about?$"
 
 MatchCall_Text_May10::
@@ -2409,14 +2411,15 @@ MatchCall_Text_May12::
 	.string "BRIAN: Ever found the way blocked on\n"
 	.string "the sea?\p"
 	.string "Dive deep and follow the trenches at\n"
-	.string "the bottom. Then come up on the other\l"
-	.string "side. Simple!$"
+	.string "the bottom. Then come up on the\l"
+	.string "other side. Simple!$"
 
 MatchCall_Text_May13::
-	.string "BRIAN: I heard there are super-ancient\n"
-	.string "POKéMON out there. Three of them!\p"
-	.string "Imagine one on my team. No sauce lover\n"
-	.string "could stop me.$"
+	.string "BRIAN: I heard there are\n"
+	.string "super-ancient POKéMON out there.\l"
+	.string "Three of them!\p"
+	.string "Imagine one on my team. No sauce\n"
+	.string "lover could stop me.$"
 
 MatchCall_Text_May14::
 	.string "BRIAN: {PLAYER}! You beat the\n"
@@ -2426,16 +2429,16 @@ MatchCall_Text_May14::
 	.string "I'll be waiting.$"
 
 MatchCall_Text_May15::
-	.string "BRIAN: Everyone in PASTALIA knows who\n"
-	.string "you are now.\p"
+	.string "BRIAN: Everyone in PASTALIA knows\n"
+	.string "who you are now.\p"
 	.string "They keep asking me what it's like to\n"
 	.string "lose to you.\p"
 	.string "Thanks for that.$"
 
 MatchCall_Text_Brendan1::
-	.string "BRIAN: Hey, {PLAYER}. MR. BRINEY retired\n"
-	.string "as a SAILOR, but I still see him out on\l"
-	.string "the sea with PEEKO.\p"
+	.string "BRIAN: Hey, {PLAYER}. MR. BRINEY\n"
+	.string "retired as a SAILOR, but I still see\l"
+	.string "him out on the sea with PEEKO.\p"
 	.string "I get it. The sea's the only place\n"
 	.string "around here that isn't covered in\l"
 	.string "sauce.$"
@@ -2443,8 +2446,8 @@ MatchCall_Text_Brendan1::
 MatchCall_Text_Brendan2::
 	.string "BRIAN: Hey, {PLAYER}! How does\n"
 	.string "SPAGHETTIPORT not have a GYM?\p"
-	.string "When they build one, I'm applying to be\n"
-	.string "the LEADER.\p"
+	.string "When they build one, I'm applying to\n"
+	.string "be the LEADER.\p"
 	.string "First rule: no spaghetti.$"
 
 MatchCall_Text_Brendan3::
@@ -2457,14 +2460,15 @@ MatchCall_Text_Brendan3::
 	.string "The ROCK SMASH GUY!$"
 
 MatchCall_Text_Brendan4::
-	.string "BRIAN: {PLAYER}? They named ROTIPURF\n"
-	.string "TUNNEL that because it joins\l"
-	.string "ROTINIBORO and CAVATAPURF.\p"
-	.string "Two pastas, one tunnel. I can't escape.$"
+	.string "BRIAN: {PLAYER}? They named\n"
+	.string "ROTIPURF TUNNEL that because it\l"
+	.string "joins ROTINIBORO and CAVATAPURF.\p"
+	.string "Two pastas, one tunnel. I can't\n"
+	.string "escape.$"
 
 MatchCall_Text_Brendan5::
-	.string "BRIAN: I'm on ROUTE 111. I'm resting at\n"
-	.string "an old lady's house north of the\l"
+	.string "BRIAN: I'm on ROUTE 111. I'm resting\n"
+	.string "at an old lady's house north of the\l"
 	.string "desert.\p"
 	.string "She offered me spaghetti with her\n"
 	.string "“secret family sauce.” I said sorry,\l"
@@ -2473,8 +2477,8 @@ MatchCall_Text_Brendan5::
 	.string "should visit her, too.$"
 
 MatchCall_Text_Brendan6::
-	.string "BRIAN: Did you know about the MIRAGE\n"
-	.string "TOWER in the desert?\p"
+	.string "BRIAN: Did you know about the\n"
+	.string "MIRAGE TOWER in the desert?\p"
 	.string "They say, like a mirage, you can only\n"
 	.string "see it sometimes.\p"
 	.string "Maybe there's a wing place in there.$"
@@ -2487,17 +2491,18 @@ MatchCall_Text_Brendan7::
 
 MatchCall_Text_Brendan8::
 	.string "BRIAN: MT. PENNE is a memorial to\n"
-	.string "POKéMON whose lives have ended. That's\l"
-	.string "why there are so many GHOST types.\p"
+	.string "POKéMON whose lives have ended.\l"
+	.string "That's why there are so many GHOST\l"
+	.string "types.\p"
 	.string "They even named the mountain of the\n"
 	.string "dead after PASTA.$"
 
 MatchCall_Text_Brendan9::
-	.string "BRIAN: Around JAGGED PASS, I ran into\n"
-	.string "some nasty characters. TEAM MARINARA,\l"
-	.string "I think.\p"
-	.string "A whole team fighting over SAUCE. Red,\n"
-	.string "white… it's ALL jar sauce!\p"
+	.string "BRIAN: Around JAGGED PASS, I ran\n"
+	.string "into some nasty characters. TEAM\l"
+	.string "MARINARA, I think.\p"
+	.string "A whole team fighting over SAUCE.\n"
+	.string "Red, white… it's ALL jar sauce!\p"
 	.string "What is there to fight about?$"
 
 MatchCall_Text_Brendan10::
@@ -2518,14 +2523,15 @@ MatchCall_Text_Brendan12::
 	.string "BRIAN: Ever found the way blocked on\n"
 	.string "the sea?\p"
 	.string "Dive deep and follow the trenches at\n"
-	.string "the bottom. Then come up on the other\l"
-	.string "side. Simple!$"
+	.string "the bottom. Then come up on the\l"
+	.string "other side. Simple!$"
 
 MatchCall_Text_Brendan13::
-	.string "BRIAN: I heard there are super-ancient\n"
-	.string "POKéMON out there. Three of them!\p"
-	.string "Imagine one on my team. No sauce lover\n"
-	.string "could stop me.$"
+	.string "BRIAN: I heard there are\n"
+	.string "super-ancient POKéMON out there.\l"
+	.string "Three of them!\p"
+	.string "Imagine one on my team. No sauce\n"
+	.string "lover could stop me.$"
 
 MatchCall_Text_Brendan14::
 	.string "BRIAN: {PLAYER}! You beat the\n"
@@ -2535,8 +2541,8 @@ MatchCall_Text_Brendan14::
 	.string "I'll be waiting.$"
 
 MatchCall_Text_Brendan15::
-	.string "BRIAN: Everyone in PASTALIA knows who\n"
-	.string "you are now.\p"
+	.string "BRIAN: Everyone in PASTALIA knows\n"
+	.string "who you are now.\p"
 	.string "They keep asking me what it's like to\n"
 	.string "lose to you.\p"
 	.string "Thanks for that.$"
