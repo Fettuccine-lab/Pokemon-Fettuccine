@@ -1,5 +1,16 @@
 LilycoveCity_CoveLilyMotel_2F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, LilycoveCity_CoveLilyMotel_2F_OnTransition
 	.byte 0
+
+@ Fettuccine: Joe Fettuccine and his team are here whenever the game has been cleared,
+@ even if it was set from the debug menu instead of the Hall of Fame.
+LilycoveCity_CoveLilyMotel_2F_OnTransition:
+	call_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_CoveLilyMotel_2F_EventScript_ShowGameDesigners
+	end
+
+LilycoveCity_CoveLilyMotel_2F_EventScript_ShowGameDesigners::
+	clearflag FLAG_HIDE_LILYCOVE_MOTEL_GAME_DESIGNERS
+	return
 
 LilycoveCity_CoveLilyMotel_2F_EventScript_GameDesigner::
 	lock
